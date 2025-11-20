@@ -19,24 +19,24 @@
         <img class="logo-image" src="{{ url_for('static', filename='images/logo_sortition-foundation_alt.svg') }}"
           alt="Sortition Foundation" width="70" height="97" />
       </a>
-      <h1 class="logo-text">National conversation on the future of the NHS</span>
+      <h1 class="logo-text">National conversation on the future of the NHS</h1>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
+  <main id="main" role="main">
+    <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-logos">
           <img class="hero-logo" src="{{ url_for('static', filename='images/DHSC_3268_AW-removebg-preview.svg') }}" width="165" height="138" alt="Department of Health and Social Care" />
           <img class="hero-logo nhs" src="{{ url_for('static', filename='images/NHS-logo.svg') }}" width="235" height="94" alt="NHS" />
         </div>
-        
-        <p class="lede">Thank you for your interest in taking part in a <strong>national conversation on the future of the NHS</strong></p>
       </div>
     </section>
 
-    <section class="content">
+    <section class="content" aria-labelledby="event-details">
       <div class="container">
+        <h2 id="event-details">Event Details</h2>
+        <p>Thank you for your interest in taking part in a <strong>national conversation on the future of the NHS</strong></p>
         <p>The conversation will be held on Saturday 30 November in Ipswich.</p>
         <p>In the week prior to the in-person discussions you will also be invited to take part in a 2-hour online
           workshop. These will be held in the evening from 6pm – 8pm. You will be able to choose the evening you attend.
@@ -51,9 +51,24 @@
       </div>
     </section>
 
-    <section class="form-section">
+    <section class="form-section" aria-labelledby="registration-form">
       <div class="container">
-        <h2>IMPORTANT NOTES:</h2>
+        <h2 id="registration-form">Registration Form</h2>
+
+        {% if errors %}
+        <div class="error-section" role="alert">
+          <div class="error-message">
+            <strong>Please correct the following errors:</strong>
+            <ul>
+              {% for error in errors %}
+              <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% endif %}
+
+        <h3>Important Notes:</h3>
         <ul>
           <li>Every person who registers online must have their own individual email address. If you do not have an
             email address, or you share one with someone else who is registering, please ring the Freephone number above
@@ -71,21 +86,29 @@
             to delete your data, we will tell the other organisation(s) listed above to do the same.</li>
         </ul>
 
-        <form class="signup-form" action="/submit" method="post">
+        <form class="signup-form" action="/submit" method="post" id="signup-form" onsubmit="return this.reportValidity();">
+          <!-- Honeypot field for spam protection -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <fieldset class="block">
             <legend>Confirm eligibility and ability to attend</legend>
             <div class="checklist">
               <div class="check">
-                <input type="checkbox" id="attend" name="attend" required />
-                <label for="attend">I can attend all dates.*</label>
-                <span class="small">I can attend the conversation on <strong>Saturday 30 November</strong></span>
+                <div class="check-inline">
+                  <input type="checkbox" id="attend" name="attend" required aria-required="true" />
+                  <label for="attend">I can attend all dates.*</label>
+                </div>
+                <span class="small" id="attend-desc">I can attend the conversation on <strong>Saturday 30 November</strong></span>
               </div>
               <div class="check">
-                <input type="checkbox" id="eligible" name="eligible" required />
-                <label for="eligible">
-                  <span>I am eligible to attend.*</span>
-                </label>
-                <P class="small">I am 16 years old or over, I live in the UK, I live at an address that received an
+                <div class="check-inline">
+                  <input type="checkbox" id="eligible" name="eligible" required aria-required="true" aria-describedby="eligible-desc" />
+                  <label for="eligible">I am eligible to attend.*</label>
+                </div>
+                <p class="small" id="eligible-desc">I am 16 years old or over, I live in the UK, I live at an address that received an
                   invitation and I <strong>am not</strong> an elected representative of any level of government, a paid
                   employee of a political party, a Council employee working in a politically restricted role
                   <strong>or</strong> a journalist (although if you are interested in attending in an observational
@@ -99,23 +122,23 @@
             <div class="grid">
               <div class="field">
                 <label for="first_name">First Name*</label>
-                <input id="first_name" name="first_name" type="text" autocomplete="given-name" required />
+                <input id="first_name" name="first_name" type="text" autocomplete="given-name" required aria-required="true" />
               </div>
               <div class="field">
                 <label for="last_name">Last Name*</label>
-                <input id="last_name" name="last_name" type="text" autocomplete="family-name" required />
+                <input id="last_name" name="last_name" type="text" autocomplete="family-name" required aria-required="true" />
               </div>
               <div class="field full">
                 <label for="email">E-mail*</label>
-                <input id="email" name="email" type="email" autocomplete="email" required />
+                <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" />
               </div>
               <div class="field full">
                 <label for="phone">Phone* (mobile or home)</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" />
               </div>
               <div class="field full">
                 <label for="address1">Address Line 1*</label>
-                <input id="address1" name="address1" type="text" autocomplete="address-line1" required />
+                <input id="address1" name="address1" type="text" autocomplete="address-line1" required aria-required="true" />
               </div>
               <div class="field full">
                 <label for="address2">Address Line 2</label>
@@ -123,11 +146,11 @@
               </div>
               <div class="field">
                 <label for="city">City*</label>
-                <input id="city" name="city" type="text" autocomplete="address-level2" required />
+                <input id="city" name="city" type="text" autocomplete="address-level2" required aria-required="true" />
               </div>
               <div class="field">
                 <label for="postcode">Post Code*</label>
-                <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required />
+                <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required aria-required="true" pattern="[0-9]+" />
               </div>
             </div>
           </fieldset>
@@ -139,7 +162,7 @@
             <div class="grid">
               <div class="field full">
                 <label for="gender">What gender do you identify as?*</label>
-                <select id="gender" name="gender" required>
+                <select id="gender" name="gender" required aria-required="true">
                   <option value="">Please select...</option>
                   <option value="female">Female</option>
                   <option value="male">Male</option>
@@ -148,11 +171,11 @@
               </div>
               <div class="field full">
                 <label for="dob">What is your date of birth?*</label>
-                <input id="dob" name="dob" type="date" autocomplete="bday" required />
+                <input id="dob" name="dob" type="date" autocomplete="bday" required aria-required="true" />
               </div>
               <div class="field full">
                 <label for="ethnicity">What is your ethnic group?*</label>
-                <select id="ethnicity" name="ethnicity" required>
+                <select id="ethnicity" name="ethnicity" required aria-required="true">
                   <option value="">Please select...</option>
                   <option value="asian">Asian or Asian British</option>
                   <option value="black">Black, African, Caribbean or Black British</option>
@@ -167,7 +190,7 @@
                 <label for="health">Do you have any physical or mental health conditions or illnesses lasting or
                   expected to last 12 months or more which limit your ability to carry out day-to-day
                   activities?*</label>
-                <select id="health" name="health" required>
+                <select id="health" name="health" required aria-required="true">
                   <option value="">Please select...</option>
                   <option value="limited-little">Yes, limited a little</option>
                   <option value="limited-lot">Yes, limited a lot</option>
@@ -177,7 +200,7 @@
               <div class="field full">
                 <label for="nhs-satisfaction">All in all, how satisfied or dissatisfied would you say you are with the
                   way in which the National Health Service runs nowadays?*</label>
-                <select id="nhs-satisfaction" name="nhs_satisfaction" required>
+                <select id="nhs-satisfaction" name="nhs_satisfaction" required aria-required="true">
                   <option value="">Please select...</option>
                   <option value="very-satisfied">Very satisfied</option>
                   <option value="quite-satisfied">Quite satisfied</option>
@@ -189,7 +212,7 @@
               <div class="field full">
                 <label for="education">What is your highest educational qualification (please see below for
                   definitions)?*</label>
-                <select id="education" name="education" required>
+                <select id="education" name="education" required aria-required="true">
                   <option value="">Please select...</option>
                   <option value="none">No qualifications, or none yet</option>
                   <option value="level1">Level 1</option>
@@ -225,14 +248,18 @@
             <legend>Consent to use your data</legend>
             <div class="checklist">
               <div class="check">
-                <input type="checkbox" id="consent" name="consent" required />
-                <label for="consent"><strong>I consent to the use of my data as described on this page, and in more
-                    detail in our <a href="privacy_policy">privacy policy</a>.*</strong></label>
+                <div class="check-inline">
+                  <input type="checkbox" id="consent" name="consent" required aria-required="true" />
+                  <label for="consent"><strong>I consent to the use of my data as described on this page, and in more
+                      detail in our <a href="/privacy_policy">privacy policy</a>.*</strong></label>
+                </div>
               </div>
               <div class="check">
-                <input type="checkbox" id="keep-informed" name="keep_informed" />
-                <label for="keep-informed">Please also inform me of similar events in the future (do not delete my
-                  details after this event)</label>
+                <div class="check-inline">
+                  <input type="checkbox" id="keep-informed" name="keep_informed" />
+                  <label for="keep-informed">Please also inform me of similar events in the future (do not delete my
+                    details after this event)</label>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -245,7 +272,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer role="contentinfo">
     <div class="container">
       <figure><a href="/"><img
             src="https://assets.nationbuilder.com/themes/5e94e5d8c2948023a9c0718a/attachments/original/1712143101/logo_sortition-foundation_alt.svg?1712143101"></a>
@@ -311,5 +338,4 @@
     </div>
   </footer>
 </body>
-
-</html>
+</html

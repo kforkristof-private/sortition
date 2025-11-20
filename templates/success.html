@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration Successful - NHS National Conversation</title>
+  <meta name="description" content="Your registration for the NHS National Conversation has been received successfully." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="logo_container">
+      <a class="logo" href="/">
+        <img class="logo-image" src="{{ url_for('static', filename='images/logo_sortition-foundation_alt.svg') }}"
+          alt="Sortition Foundation" width="70" height="97" />
+      </a>
+      <h1 class="logo-text">National conversation on the future of the NHS</h1>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="success-section" role="status" aria-live="polite">
+      <div class="container">
+        <div class="success-message">
+          <h2>Registration Successful!</h2>
+          <p>Thank you for registering for the national conversation on the future of the NHS.</p>
+
+          <div class="reference-number">
+            <strong>Reference Number:</strong> {{ reference }}
+          </div>
+
+          <h3>What happens next?</h3>
+          <ul style="text-align: left; display: inline-block; max-width: 600px;">
+            <li>You will receive a confirmation email shortly at the address you provided.</li>
+            <li>We will review all registrations and select participants through our democratic lottery process.</li>
+            <li>If you are selected, we will contact you with more details about the event.</li>
+            <li>The event will take place on <strong>Saturday 30 November</strong> in Ipswich.</li>
+            <li>Selected participants will receive <strong>£175</strong> as compensation for their time.</li>
+          </ul>
+
+          <h3>Need help?</h3>
+          <p>If you have any questions, please contact us:</p>
+          <p><strong>Freephone:</strong> 0800 009 6486 (8am–8pm every day)<br>
+          <strong>Email:</strong> <a href="mailto:privacy@sortitionfoundation.org">privacy@sortitionfoundation.org</a></p>
+
+          <div style="margin-top: 2rem;">
+            <a href="/" class="btn">Return to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <figure><a href="/"><img
+            src="{{ url_for('static', filename='images/logo_sortition-foundation_alt.svg') }}"
+            alt="Sortition Foundation" width="200" height="auto" /></a>
+      </figure>
+      <div class="row">
+        <div class="col-md-2">
+        </div>
+        <div class="col-md-10">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="footer-text">
+                <div>
+                  <p><strong>United Kingdom</strong><br>Ground Floor, 3 Wellbrook Court<br>Girton, Cambridge CB3
+                    0NA<br>+44 (0) 1394 825 995<br><a href="mailto:press@sortitionfoundation.org">Press enquiries
+                      email</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sub-pages">
+            <div class="toc">
+              <p><a href="/terms_and_conditions">Terms and Conditions</a> <span>|</span> <a
+                  href="/privacy_policy">Privacy Policy</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

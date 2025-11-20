@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy - NHS National Conversation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="logo_container">
+      <a class="logo" href="/">
+        <img class="logo-image" src="{{ url_for('static', filename='images/logo_sortition-foundation_alt.svg') }}"
+          alt="Sortition Foundation" width="70" height="97" />
+      </a>
+      <h1 class="logo-text">National conversation on the future of the NHS</h1>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="content">
+      <div class="container">
+        <h2>Privacy Policy</h2>
+
+        <h3>Data Collection</h3>
+        <p>We collect personal information including your name, contact details, address, and demographic information for the purpose of organizing the NHS National Conversation event.</p>
+
+        <h3>Data Usage</h3>
+        <p>Your data will be used to:</p>
+        <ul>
+          <li>Select participants through our democratic lottery process</li>
+          <li>Contact you regarding the event</li>
+          <li>Ensure demographic diversity of participants</li>
+        </ul>
+
+        <h3>Data Sharing</h3>
+        <p>We will share your contact, attitudinal and demographic details with Thinks, the organization running this event. They will make a separate data agreement with you if you are selected to take part.</p>
+
+        <h3>Data Protection</h3>
+        <p>Your data will be kept strictly confidential and stored securely. We comply with GDPR requirements.</p>
+
+        <h3>Data Retention</h3>
+        <p>We will delete your details within one year of the completion of the event, unless you have opted to be kept informed of future events.</p>
+
+        <h3>Your Rights</h3>
+        <p>At any time, you can:</p>
+        <ul>
+          <li>Withdraw your consent</li>
+          <li>Request deletion of your data</li>
+          <li>Request a copy of your data</li>
+        </ul>
+        <p>To exercise these rights, email <a href="mailto:privacy@sortitionfoundation.org">privacy@sortitionfoundation.org</a></p>
+
+        <div style="margin-top: 2rem;">
+          <a href="/" class="btn">Return to Registration</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <figure><a href="/"><img
+            src="{{ url_for('static', filename='images/logo_sortition-foundation_alt.svg') }}"
+            alt="Sortition Foundation" width="200" height="auto" /></a>
+      </figure>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -81,3 +81,10 @@ instance/
 
 # Source images directory (only keep processed images in static/images/)
 /images/
+
+# Form submission data (IMPORTANT: Keep this private!)
+data/submissions/*.txt
+data/submissions/*.json
+
+# But keep the directory structure
+!data/submissions/.gitkeep
