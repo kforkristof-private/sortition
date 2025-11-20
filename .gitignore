@@ -78,3 +78,6 @@ instance/
 *.tmp
 *.bak
 *.temp
+
+# Source images (only keep processed images in static/)
+images/
