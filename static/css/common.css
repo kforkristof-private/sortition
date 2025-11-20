@@ -35,6 +35,12 @@ body {
     padding: 0 1rem
 }
 
+.logo_container {
+    margin-left: 0;
+    display: flex;
+    padding: 5%;
+}
+
 .skip-link {
     position: absolute;
     left: -9999px;
@@ -76,8 +82,22 @@ body {
     font-weight: 700
 }
 
+.logo-image {
+    height: 100%;
+    width: auto;
+    display: block
+}
+
 .logo-text {
-    font-size: 1.125rem
+    font-size: 1.125rem;
+    height: 100%;
+    margin: auto;
+    color: #571845;
+    font-family: "Merriweather", serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1.5px;
 }
 
 .hero {
