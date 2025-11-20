@@ -101,18 +101,38 @@ body {
 }
 
 .hero {
-    padding: 2.5rem 0;
+    padding: 2rem 0;
     background: linear-gradient(180deg, #eef3ff, #fff)
+}
+
+.hero-logos {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap
+}
+
+.hero-logo {
+    width: auto;
+    display: block
+}
+
+.hero-logo.nhs {
+    margin-left: auto;
+    margin-right: 0;
 }
 
 .hero h1 {
     margin: .25rem 0 0;
-    font-size: clamp(1.5rem, 2.5vw + 1rem, 2.25rem)
+    font-size: clamp(1.5rem, 2.5vw + 1rem, 2.25rem);
+    text-align: center
 }
 
 .lede {
     color: var(--muted);
-    font-size: 1.1rem
+    font-size: 1.1rem;
+    text-align: center
 }
 
 .content {
@@ -257,5 +277,154 @@ textarea {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto
+    }
+}
+
+footer {
+    background: #f7f7f7;
+    padding-bottom: 0
+}
+
+.homepage .footer-signup.fixed ~ footer {
+    margin-top: 545px
+}
+
+.inner .footer-signup.fixed ~ footer,.learn .footer-signup.fixed ~ footer {
+    margin-top: 248px
+}
+
+footer .container {
+    background: #f7f7f7
+}
+
+footer .container .row {
+    display: -webkit-box;
+    display: flex;
+    display: -ms-flexbox
+}
+
+footer .container div[class*="10"] {
+    padding-top: 45px;
+    padding-bottom: 45px
+}
+
+footer figure {
+    background: #f7f7f7;
+    margin: 0;
+    height: 85%
+}
+
+footer figure a {
+    display: block;
+    text-align: center;
+    padding: 45px 0 0;
+    height: 100%
+}
+
+footer .footer-text {
+    display: -webkit-box;
+    display: flex;
+    display: -ms-flexbox;
+    margin: 0 0 30px;
+    text-align: center;;
+}
+
+footer .footer-text div+div {
+    padding-left: 60px
+}
+
+footer .footer-text p,footer p {
+    color: #000;
+    font-family: "Merriweather",serif;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: .4px;
+    margin: 0
+}
+
+footer p a,footer p a:hover,footer p a:focus {
+    border-bottom: 1px solid transparent;
+    color: #000
+}
+
+footer p a:hover {
+    border-bottom-color: #000
+}
+
+footer .container div[class*="4"] {
+    display: -webkit-box;
+    display: flex;
+    display: -ms-flexbox;
+    -webkit-box-pack: end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
+    -webkit-justify-content: flex-end
+}
+
+footer .cc {
+    display: -webkit-box;
+    display: flex;
+    display: -ms-flexbox;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-align-items: center;
+    margin: 0;
+}
+
+footer .contact-bar {
+    margin: 0 0 0 30px;
+    height: 48px
+}
+
+footer .contact-bar a {
+    display: inline-block;
+    width: 48px;
+    height: 48px
+}
+
+footer .contact-bar a:hover {
+    opacity: 1
+}
+
+footer .contact-bar a img,footer .contact-bar a:hover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-transform: none;
+    transform: none
+}
+
+footer .hungarian-adress p{
+    display: flex;
+}
+
+footer .sub-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .toc {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    p {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+footer .social {
+    display: flex;
+    justify-content: center;
+
+    img {
+        width: 95px;
+        height: 48px;
     }
 }

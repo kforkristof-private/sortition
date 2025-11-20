@@ -79,5 +79,5 @@ instance/
 *.bak
 *.temp
 
-# Source images (only keep processed images in static/)
-images/
+# Source images directory (only keep processed images in static/images/)
+/images/
