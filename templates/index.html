@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>National conversation on the future of the NHS</title>
+  <meta name="description" content="Register for a participatory event discussing the future of the NHS. Take part in online workshops and in-person discussions. Compensation provided." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a class="logo" href="/">
+        <span class="logo-text">Sortition Foundation</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>National conversation on the future of the NHS</h1>
+        <p class="lede">Thank you for your interest in taking part in a <strong>national conversation on the future of the NHS</strong></p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container">
+        <p>The conversation will be held on Saturday 30 November in Ipswich.</p>
+        <p>In the week prior to the in-person discussions you will also be invited to take part in a 2-hour online workshop. These will be held in the evening from 6pm – 8pm. You will be able to choose the evening you attend.</p>
+        <p>All participants will receive <strong>£175</strong> as a thank you for your time. If there is anything we can do to help you to take part, we will be happy to discuss this with you. We can look into options if you do not have a video device or an internet connection - please register for the event whatever your situation, and someone will be in touch if you are selected to take part.</p>
+        <p>Please call our <strong>Freephone number 0800 009 6486</strong> (8am–8pm every day) if you need help registering or have other questions. You can also email questions to <a href="mailto:privacy@sortitionfoundation.org">privacy@sortitionfoundation.org</a> .</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="container">
+        <h2>IMPORTANT NOTES:</h2>
+        <ul>
+          <li>Every person who registers online must have their own individual email address. If you do not have an email address, or you share one with someone else who is registering, please ring the Freephone number above to register.</li>
+          <li>All fields marked with an asterisk (*) must be completed.</li>
+          <li>We will share all your contact, attitudinal and demographic details with <a href="https://www.thinksinsight.com/"><strong><span style="text-decoration: underline;">Thinks</span></strong></a>, the organisation running this event, and they will make a separate data agreement with you if you are selected to take part. <strong>Your data will be kept strictly confidential.</strong> We will delete your details within one year of the completion of the event, unless you tell us otherwise below. Please read our <a href="/privacy_policy">Privacy Policy</a> for more details.</li>
+          <li>At any time, you can withdraw your consent and ask us to delete your data, or request a copy of it, by emailing <a href="mailto:privacy@sortitionfoundation.org">privacy@sortitionfoundation.org</a>. If you ask us to delete your data, we will tell the other organisation(s) listed above to do the same.</li>
+        </ul>
+
+        <form class="signup-form" action="/submit" method="post">
+          <fieldset class="block">
+            <legend>Confirm eligibility and ability to attend</legend>
+            <div class="checklist">
+              <div class="check">
+                <input type="checkbox" id="attend" name="attend" required />
+                <label for="attend">I can attend all dates.*</label>
+                <span class="small">I can attend the conversation on <strong>Saturday 30 November</strong></span>
+              </div>
+              <div class="check">
+                <input type="checkbox" id="eligible" name="eligible" required />
+                <label for="eligible">
+                  <span>I am eligible to attend.*</span>
+                </label>
+                  <P class="small">I am 16 years old or over, I live in the UK, I live at an address that received an invitation and I <strong>am not</strong> an elected representative of any level of government, a paid employee of a political party, a Council employee working in a politically restricted role <strong>or</strong> a journalist (although if you are interested in attending in an observational capacity, please get in touch)</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend>Name, contact details and address*</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="first_name">First Name*</label>
+                <input id="first_name" name="first_name" type="text" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label for="last_name">Last Name*</label>
+                <input id="last_name" name="last_name" type="text" autocomplete="family-name" required />
+              </div>
+              <div class="field full">
+                <label for="email">E-mail*</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field full">
+                <label for="phone">Phone* (mobile or home)</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="field full">
+                <label for="address1">Address Line 1*</label>
+                <input id="address1" name="address1" type="text" autocomplete="address-line1" required />
+              </div>
+              <div class="field full">
+                <label for="address2">Address Line 2</label>
+                <input id="address2" name="address2" type="text" autocomplete="address-line2" />
+              </div>
+              <div class="field">
+                <label for="city">City*</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" required />
+              </div>
+              <div class="field">
+                <label for="postcode">Post Code*</label>
+                <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend>About you</legend>
+            <p>We use the following details in our democratic lottery process, to select a group of participants that broadly represents the entire community.</p>
+            <div class="grid">
+              <div class="field full">
+                <label for="gender">What gender do you identify as?*</label>
+                <select id="gender" name="gender" required>
+                  <option value="">Please select...</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="nonbinary">Non-binary or Other</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="dob">What is your date of birth?*</label>
+                <input id="dob" name="dob" type="date" autocomplete="bday" required />
+              </div>
+              <div class="field full">
+                <label for="ethnicity">What is your ethnic group?*</label>
+                <select id="ethnicity" name="ethnicity" required>
+                  <option value="">Please select...</option>
+                  <option value="asian">Asian or Asian British</option>
+                  <option value="black">Black, African, Caribbean or Black British</option>
+                  <option value="mixed">Mixed or Multiple ethnic groups</option>
+                  <option value="white-uk">White English, Welsh, Scottish, Northern Irish or British</option>
+                  <option value="white-irish">White Irish</option>
+                  <option value="white-other">White other</option>
+                  <option value="other">Other ethnic group</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="health">Do you have any physical or mental health conditions or illnesses lasting or expected to last 12 months or more which limit your ability to carry out day-to-day activities?*</label>
+                <select id="health" name="health" required>
+                  <option value="">Please select...</option>
+                  <option value="limited-little">Yes, limited a little</option>
+                  <option value="limited-lot">Yes, limited a lot</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="nhs-satisfaction">All in all, how satisfied or dissatisfied would you say you are with the way in which the National Health Service runs nowadays?*</label>
+                <select id="nhs-satisfaction" name="nhs_satisfaction" required>
+                  <option value="">Please select...</option>
+                  <option value="very-satisfied">Very satisfied</option>
+                  <option value="quite-satisfied">Quite satisfied</option>
+                  <option value="neither">Neither satisfied nor dissatisfied</option>
+                  <option value="quite-dissatisfied">Quite dissatisfied</option>
+                  <option value="very-dissatisfied">Very dissatisfied</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="education">What is your highest educational qualification (please see below for definitions)?*</label>
+                <select id="education" name="education" required>
+                  <option value="">Please select...</option>
+                  <option value="none">No qualifications, or none yet</option>
+                  <option value="level1">Level 1</option>
+                  <option value="level2">Level 2</option>
+                  <option value="level3">Level 3</option>
+                  <option value="level4">Level 4 or above</option>
+                  <option value="apprenticeship">Apprenticeship, or other qualification</option>
+                </select>
+                <span><a href="https://www.ons.gov.uk/census/census2021dictionary/variablesbytopic/educationvariablescensus2021/highestlevelofqualification">Educational definitions</a> include the following:</span>
+                <ul class="small">
+                  <li><strong>No qualifications, or none yet:</strong> you have none of the qualifications (or none yet) listed below.</li>
+                  <li><strong>Level 1:</strong> up to 4 GCSEs grade A* to C; any GCSEs, O levels or CSEs at other grades; 1 AS level; NVQ level 1.</li>
+                  <li><strong>Level 2:</strong> 5 or more GCSEs (A* to C), O levels (passes) or CSEs; 1 A level; 2 to 3 AS levels; Welsh Baccalaureate Intermediate Diploma; NVQ level 2; BTEC First or General Diploma.</li>
+                  <li><strong>Level 3:</strong> 2 or more A levels; 4 or more AS levels; Higher School Certificate; Welsh Baccalaureate Advance Diploma; NVQ level 3; BTEC National.</li>
+                  <li><strong>Level 4 or above:</strong> degree (BA, BSc); higher degree (MA, PhD, PGCE); NVQ level 4 to 5; BTEC Higher level; professional qualifications (for example, teaching, nursing, accountancy).</li>
+                  <li><strong>Apprenticeship, or other qualification:</strong> Apprenticeship; vocational or work-related qualifications; other qualifications.</li>
+                </span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend>Consent to use your data</legend>
+            <div class="checklist">
+              <div class="check">
+                <input type="checkbox" id="consent" name="consent" required />
+                <label for="consent"><strong>I consent to the use of my data as described on this page, and in more detail in our <a href="privacy_policy">privacy policy</a>.*</strong></label>
+              </div>
+              <div class="check">
+                <input type="checkbox" id="keep-informed" name="keep_informed" />
+                <label for="keep-informed">Please also inform me of similar events in the future (do not delete my details after this event)</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn">Submit registration</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="small">&copy; 2024 Sortition Foundation. For questions or registration assistance, call <strong>0800 009 6486</strong> (8am–8pm every day).</p>
+    </div>
+  </footer>
+</body>
+</html>
