@@ -293,12 +293,6 @@ a:focus {
     outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-    .grid {
-        grid-template-columns: 1fr
-    }
-}
-
 /* Error message styling */
 .error-section {
     background: #fff3cd;
@@ -536,5 +530,47 @@ footer .social {
     img {
         width: 95px;
         height: 48px;
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .logo-image {
+        display: none;
+    }
+
+    footer {
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+
+            div+div {
+                padding-left: 0;
+            }
+
+            .hungarian-adress {
+                p {
+                    display: block;;
+                }
+
+                img {
+                    display: block !important;
+                    float: none !important;
+                    padding-left: 0 !important;
+                    border-left: none !important;
+                    margin: 0 auto 15px !important;
+                }
+            }
+        }
+
+        .row {
+            width: 100%;
+            place-content: center;
+            flex-wrap: wrap;
+        }
     }
 }
